@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get in Touch - Swanix</title>
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: #fff;
+      color: #222;
+    }
+    .contact-section {
+      display: flex;
+      flex-wrap: wrap;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 0;
+      box-sizing: border-box;
+    }
+    .contact-left, .contact-right {
+      flex: 1 1 400px;
+      min-width: 320px;
+      max-width: 600px;
+      box-sizing: border-box;
+      padding: 40px 32px;
+    }
+    .contact-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .contact-left h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+    .contact-left p {
+      font-size: 1.15rem;
+      color: #888;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+    .contact-left .info {
+      margin-bottom: 18px;
+    }
+    .contact-left .info strong {
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .contact-left .info span, .contact-left .info a {
+      color: #222;
+      font-size: 1rem;
+      text-decoration: none;
+      display: block;
+    }
+    .contact-form {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+      padding: 32px 24px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .contact-form label {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: #444;
+      font-weight: 500;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      margin-bottom: 8px;
+      background: #fafafa;
+      transition: border 0.2s;
+      resize: none;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: #2ecc71;
+      outline: none;
+      background: #fff;
+    }
+    .contact-form textarea {
+      min-height: 90px;
+      max-height: 200px;
+    }
+    .contact-form button {
+      background: #2ecc71;
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      padding: 16px 0;
+      font-size: 1.25rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.2s;
+    }
+    .contact-form button:hover {
+      background: #27ae60;
+    }
+    @media (max-width: 900px) {
+      .contact-section {
+        flex-direction: column;
+        padding: 24px 0;
+      }
+      .contact-left, .contact-right {
+        max-width: 100%;
+        padding: 24px 12px;
+      }
+      .contact-left h1 {
+        font-size: 2.2rem;
+      }
+    }
+    @media (max-width: 600px) {
+      .contact-section {
+        padding: 0;
+      }
+      .contact-left, .contact-right {
+        padding: 18px 6vw;
+      }
+      .contact-form {
+        padding: 18px 6vw 12px 6vw;
+      }
+      .contact-left h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="contact-section">
+    <div class="contact-left">
+      <h1>Get in Touch</h1>
+      <p>We'd love to hear from you! Reach out for inquiries, collaborations, or feedback about our luxurious cosmetics brand, Swanix.</p>
+      <div class="info">
+        <strong>Contact</strong>
+        <span>+91 85115 18759</span>
+      </div>
+      <div class="info">
+        <strong>Support</strong>
+        <span>swanixindia@gmail.com</span>
+      </div>
+    </div>
+    <div class="contact-right">
+      <form class="contact-form" id="contactForm">
+        <div>
+          <label for="firstName">Your First Name</label>
+          <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required>
+        </div>
+        <div>
+          <label for="email">Your Email Address*</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+        </div>
+        <div>
+          <label for="message">Your Message*</label>
+          <textarea id="message" name="message" placeholder="Type your message here" required></textarea>
+        </div>
+        <button type="submit">Submit Your Inquiry</button>
+      </form>
+    </div>
+  </section>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var name = encodeURIComponent(document.getElementById('firstName').value.trim());
+      var email = encodeURIComponent(document.getElementById('email').value.trim());
+      var message = encodeURIComponent(document.getElementById('message').value.trim());
+      var whatsappNumber = '918511518759'; // WhatsApp format: country code + number, no +
+      var text = `Hello, I have an inquiry!%0A%0AName: ${name}%0AEmail: ${email}%0AMessage: ${message}`;
+      var url = `https://wa.me/${whatsappNumber}?text=${text}`;
+      window.open(url, '_blank');
+    });
+  </script>
+</body>
+</html>
